@@ -1,6 +1,6 @@
 cask "subzero" do
-  version "0.6.0"
-  sha256 "059921b2c38e6e6c702becfb8bcf6a413350c5c6396195591e3b5ae0cbb5cf1f"
+  version "0.7.0"
+  sha256 "4df88eebf07abedf74fe29183c3668aa38fbebbfa5631d6d7d173eb249da4124"
 
   url "https://github.com/Igor-bite/subzero/releases/download/v#{version}/Subzero-#{version}.zip"
   name "Subzero"
@@ -12,15 +12,36 @@ cask "subzero" do
     strategy :github_latest
   end
 
+  # Subzero updates itself (since 0.6.0): plain `brew upgrade` leaves it alone.
+  auto_updates true
+
   depends_on macos: :sequoia
 
   app "Subzero.app"
 
   uninstall quit: "com.klyuzhevigor.subzero"
 
-  zap trash: [
-    "~/Library/Application Support/Subzero",
-    "~/Library/Containers/com.klyuzhevigor.subzero.safari",
-    "~/Library/Preferences/com.klyuzhevigor.subzero.plist",
-  ]
+  # Not in `uninstall`: Homebrew runs those directives on upgrade too, and the network filter
+  # would need approving again after every `brew upgrade`. Plain uninstall leaves the extension
+  # enabled, but with no Subzero it drops nothing and lets all traffic through (unless Subzero
+  # was killed instead of quitting: then, until a restart, a stopping reaction may still drop
+  # connections of protected apps).
+  # `Subzero --deactivate-filter` removes the extension and the filter configuration and
+  # exits; it may ask for an administrator password. Homebrew runs it after `quit` and before
+  # the app is removed. Wrapped in sh: with the app already gone Homebrew would fail the whole
+  # zap ("uninstall script does not exist"); a failed removal is not fatal either.
+  zap script: {
+        executable:   "/bin/sh",
+        args:         [
+          "-c",
+          '[ -x "$0" ] && "$0" --deactivate-filter; exit 0',
+          "#{appdir}/Subzero.app/Contents/MacOS/Subzero",
+        ],
+        must_succeed: false,
+      },
+      trash:  [
+        "~/Library/Application Support/Subzero",
+        "~/Library/Containers/com.klyuzhevigor.subzero.safari",
+        "~/Library/Preferences/com.klyuzhevigor.subzero.plist",
+      ]
 end
