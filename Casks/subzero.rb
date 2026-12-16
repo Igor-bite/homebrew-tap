@@ -1,6 +1,6 @@
 cask "subzero" do
-  version "0.9.0"
-  sha256 "98804e4ecbacc5c75c49d7cebb1fd066e7a8c65a5f43ad0b9bfb8c51ae6a8450"
+  version "0.10.0"
+  sha256 "4113ef387efa6185d543509a8134601e73f86e3352d8a2366584ebee0f1093bb"
 
   url "https://github.com/Igor-bite/subzero/releases/download/v#{version}/Subzero-#{version}.zip"
   name "Subzero"
