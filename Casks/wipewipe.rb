@@ -1,6 +1,6 @@
 cask "wipewipe" do
-  version "0.1.0"
-  sha256 "660a041e7de7e3b28519d85ad4e1ded8bc5b8ff49e52b447fbbd2e7b57c2a7eb"
+  version "0.1.1"
+  sha256 "0413a494d5137c84ac5843746a6f1dd2b34f172371c775fe86c7aff21b8a7ce2"
 
   url "https://github.com/Igor-bite/WipeWipe/releases/download/v#{version}/WipeWipe-#{version}.zip"
   name "WipeWipe"
